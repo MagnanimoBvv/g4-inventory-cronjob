@@ -132,7 +132,15 @@ async function updateProducts(store, products, inventory) {
 
             for (const variant of shopifyVariants) {
                 const activeVariant = activeVariantBySKU.get(variant.sku);
-                const targetInventory = activeVariant ? parseInt(inventory.find(p => p.codigo_producto === activeVariant.codigo_producto).existencias, 10) : 0;
+                let targetInventory = 0;
+                let vendorInventory = activeVariant ? parseInt(inventory.find(p => p.codigo_producto === activeVariant.codigo_producto).existencias, 10) : 0;
+                if (store.name === 'WP') {
+                    const variantQuantity = parseInt(variant.selectedOptions.find(v => v.name === 'Cantidad').value, 10);
+                    const newQuantity = vendorInventory >= variantQuantity ? 1 : 0;
+                    targetInventory = newQuantity;
+                } else {
+                    targetInventory = vendorInventory;
+                }
                 const label = activeVariant ? 'Variante existente' : 'Variante faltante';
                 console.log(`[${store.name}] ${label}: ${shopifyProduct.title} ${variant.title}, Prev ${variant.inventoryQuantity} Now ${targetInventory}`);
 

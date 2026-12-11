@@ -46,6 +46,10 @@ async function getProductsByVendor(store, cursor, vendor) {
                             inventoryItem {
                                 id
                             }
+                            selectedOptions {
+                                name
+                                value
+                            }
                         }
                     }
                 }

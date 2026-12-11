@@ -10,11 +10,13 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      STORES: GI,HHG
+      STORES: GI,HHG,WP
       GRAPHQL_URL_GI: ${{ secrets.GRAPHQL_URL_GI }}
       SHOPIFY_TOKEN_GI: ${{ secrets.SHOPIFY_TOKEN_GI }}
       GRAPHQL_URL_HHG: ${{ secrets.GRAPHQL_URL_HHG }}
       SHOPIFY_TOKEN_HHG: ${{ secrets.SHOPIFY_TOKEN_HHG }}
+      GRAPHQL_URL_WP: ${{ secrets.GRAPHQL_URL_WP }}
+      SHOPIFY_TOKEN_WP: ${{ secrets.SHOPIFY_TOKEN_WP }}
       G4_USER: ${{ secrets.G4_USER }}
       G4_KEY: ${{ secrets.G4_KEY }}
 
